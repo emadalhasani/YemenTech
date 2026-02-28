@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>يمن تك | استبيان القادة والمدراء</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        :root {
+            --yemen-red: #CE1126;
+            --yemen-black: #000000;
+        }
+        body { 
+            font-family: 'Tajawal', sans-serif; 
+            background: #fdfdfd;
+            background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .interactive-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .interactive-card:hover {
+            border-color: var(--yemen-red);
+            background-color: #fef2f2;
+            transform: translateY(-2px);
+        }
+        input:checked + .card-content {
+            border-color: var(--yemen-red);
+            background-color: #fef2f2;
+            box-shadow: 0 10px 15px -3px rgba(206, 17, 38, 0.1);
+        }
+        input:checked + .interest-label {
+            background-color: var(--yemen-red);
+            color: white;
+            border-color: var(--yemen-red);
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="py-10 px-4">
+
+    <!-- Main Container -->
+    <div class="max-w-4xl mx-auto">
+        
+        <!-- Header Section -->
+        <header class="text-center mb-12 animate__animated animate__fadeInDown">
+            <div class="inline-flex items-center gap-3 bg-black text-white px-6 py-3 rounded-2xl mb-6 shadow-xl">
+                <span class="text-2xl font-black tracking-tighter">Yemen<span class="text-red-600">Tech</span></span>
+                <div class="h-6 w-px bg-gray-700"></div>
+                <span class="text-sm font-medium opacity-80 text-nowrap">استبيان القادة</span>
+            </div>
+            <h1 class="text-4xl font-extrabold text-gray-900 mb-4 tracking-tight">مستقبل الإدارة الرقمية في منشأتكم</h1>
+            <p class="text-xl text-gray-500 font-medium">يمن تك | نبني مستقبل الإدارة في اليمن</p>
+        </header>
+
+        <form id="unifiedSurvey" class="space-y-8 animate__animated animate__fadeInUp animate__delay-1s">
+            
+            <!-- Section 1: Identity -->
+            <div class="glass-card rounded-[2.5rem] p-8 md:p-12 shadow-sm border border-slate-100">
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="w-12 h-12 bg-red-50 text-red-600 rounded-2xl flex items-center justify-center text-xl font-bold shadow-sm">01</div>
+                    <h2 class="text-2xl font-bold text-gray-800">بيانات القائد والمنشأة</h2>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="relative">
+                        <label class="block text-sm font-bold text-gray-600 mb-2 mr-1">الاسم الكريم <span class="text-red-500">*</span></label>
+                        <input type="text" name="name" required placeholder="أدخل اسمك الكامل" 
+                            class="w-full px-6 py-4 rounded-2xl border-2 border-gray-100 focus:border-red-600 outline-none transition-all bg-gray-50/50">
+                    </div>
+                    <div class="relative">
+                        <label class="block text-sm font-bold text-gray-600 mb-2 mr-1">اسم المنشأة <span class="text-red-500">*</span></label>
+                        <input type="text" name="company" required placeholder="اسم الشركة أو المؤسسة" 
+                            class="w-full px-6 py-4 rounded-2xl border-2 border-gray-100 focus:border-red-600 outline-none transition-all bg-gray-50/50">
+                    </div>
+                    <div class="md:col-span-2 relative">
+                        <label class="block text-sm font-bold text-gray-600 mb-2 mr-1">المنصب الوظيفي <span class="text-gray-400 text-xs font-normal">(اختياري)</span></label>
+                        <input type="text" name="job_title" placeholder="مثال: المدير العام، رئيس قسم HR" 
+                            class="w-full px-6 py-4 rounded-2xl border-2 border-gray-100 focus:border-red-600 outline-none transition-all bg-gray-50/50">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Pain Points (Interactive Cards) -->
+            <div class="glass-card rounded-[2.5rem] p-8 md:p-12 shadow-sm border border-slate-100">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="w-12 h-12 bg-gray-900 text-white rounded-2xl flex items-center justify-center text-xl font-bold">02</div>
+                    <h2 class="text-2xl font-bold text-gray-800">التحديات الإدارية الحالية</h2>
+                </div>
+                <p class="text-gray-500 mb-8 mr-16">ما هي أكبر العوائق التي تمنع منشأتكم من الوصول للكفاءة القصوى؟</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Option 1 -->
+                    <label class="relative cursor-pointer">
+                        <input type="checkbox" name="challenges" value="Attendance" class="peer hidden">
+                        <div class="card-content h-full p-6 border-2 border-gray-100 rounded-3xl interactive-card flex flex-col items-center text-center gap-4">
+                            <div class="w-14 h-14 bg-red-50 text-red-600 rounded-full flex items-center justify-center">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                            <h3 class="font-bold text-gray-800">ضبط الوقت</h3>
+                            <p class="text-sm text-gray-500 leading-relaxed">صعوبة مراقبة الحضور والانصراف بدقة</p>
+                        </div>
+                    </label>
+
+                    <!-- Option 2 -->
+                    <label class="relative cursor-pointer">
+                        <input type="checkbox" name="challenges" value="Payroll" class="peer hidden">
+                        <div class="card-content h-full p-6 border-2 border-gray-100 rounded-3xl interactive-card flex flex-col items-center text-center gap-4">
+                            <div class="w-14 h-14 bg-gray-100 text-gray-800 rounded-full flex items-center justify-center">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                            </div>
+                            <h3 class="font-bold text-gray-800">الأخطاء المالية</h3>
+                            <p class="text-sm text-gray-500 leading-relaxed">تعقيد احتساب الرواتب والخصومات يدوياً</p>
+                        </div>
+                    </label>
+
+                    <!-- Option 3 -->
+                    <label class="relative cursor-pointer">
+                        <input type="checkbox" name="challenges" value="Requests_Contracts" class="peer hidden">
+                        <div class="card-content h-full p-6 border-2 border-gray-100 rounded-3xl interactive-card flex flex-col items-center text-center gap-4">
+                            <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                            </div>
+                            <h3 class="font-bold text-gray-800">الطلبات والعقود</h3>
+                            <p class="text-sm text-gray-500 leading-relaxed">تتبع طلبات الموظفين وإدارة عقودهم رقمياً</p>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Section 3: Interest & Vision -->
+            <div class="glass-card rounded-[2.5rem] p-8 md:p-12 shadow-sm border border-slate-100">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="w-12 h-12 bg-red-600 text-white rounded-2xl flex items-center justify-center text-xl font-bold">03</div>
+                    <h2 class="text-2xl font-bold text-gray-800">الرغبة في التغيير</h2>
+                </div>
+                <p class="text-gray-500 mb-8 mr-16">ما مدى استعدادك لاعتماد نظام سحابي يمني ذكي ينهي هذه المشاكل؟</p>
+                
+                <div class="flex flex-wrap justify-center gap-4 mb-10">
+                    <!-- Scale 1 to 5 -->
+                    <script>
+                        for(let i=1; i<=5; i++) {
+                            document.write(`
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="interest" value="${i}" class="peer hidden" ${i === 5 ? 'checked' : ''}>
+                                    <div class="interest-label w-16 h-16 rounded-2xl border-2 border-gray-100 flex items-center justify-center text-xl font-black text-gray-400 peer-checked:bg-red-600 peer-checked:text-white peer-checked:border-red-600 transition-all shadow-sm">
+                                        ${i}
+                                    </div>
+                                </label>
+                            `);
+                        }
+                    </script>
+                </div>
+
+                <div class="max-w-md mx-auto">
+                    <label class="block text-sm font-bold text-gray-600 mb-2">رقم التواصل - واتساب <span class="text-gray-400 text-xs font-normal">(اختياري)</span></label>
+                    <div class="relative">
+                        <span class="absolute right-4 top-4 text-gray-400 font-medium">+967</span>
+                        <input type="tel" name="phone" placeholder="77XXXXXXX" 
+                            class="w-full pr-16 pl-6 py-4 rounded-2xl border-2 border-gray-100 focus:border-red-600 outline-none transition-all bg-gray-50/50">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer & Submit -->
+            <div class="text-center pb-10">
+                <button type="submit" id="submitBtn" class="group relative inline-flex items-center justify-center px-12 py-5 font-bold text-white transition-all duration-200 bg-black rounded-2xl focus:outline-none hover:bg-red-600 shadow-xl shadow-slate-200">
+                    إرسال البيانات والتحول للمستقبل
+                    <svg class="w-5 h-5 mr-3 group-hover:translate-x-[-4px] transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                </button>
+                <p class="mt-6 text-gray-400 text-sm italic">بياناتك في أمان تام مع أنظمة يمن تك المشفرة</p>
+            </div>
+        </form>
+
+        <!-- Final Success View -->
+        <div id="successView" class="hidden text-center py-20 animate__animated animate__zoomIn">
+            <div class="w-32 h-32 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-8 shadow-inner">
+                <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+            </div>
+            <h2 class="text-4xl font-black text-gray-900 mb-4 tracking-tight">شكراً لك أيها القائد</h2>
+            <p class="text-xl text-gray-500 max-w-lg mx-auto leading-relaxed">لقد خطوت الخطوة الأولى نحو العصر الرقمي. سيتواصل معك أحد مستشارينا التقنيين خلال 24 ساعة.</p>
+            <div class="mt-12 py-4 px-8 border-t border-gray-100 inline-block">
+                <p class="text-red-600 font-bold text-lg">YemenTech Group</p>
+                <p class="text-gray-400 text-sm">نبني مستقبل الإدارة في اليمن</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Script to handle submission -->
+    <script>
+        const form = document.getElementById('unifiedSurvey');
+        const successView = document.getElementById('successView');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `جاري الإرسال... <svg class="animate-spin h-5 w-5 mr-3 text-white inline" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>`;
+
+            const formData = new FormData(form);
+            const data = {
+                name: formData.get('name'),
+                company: formData.get('company'),
+                job_title: formData.get('job_title') || 'غير محدد',
+                challenges: Array.from(formData.getAll('challenges')).join(', '),
+                interest: formData.get('interest'),
+                phone: formData.get('phone') || 'لم يتم تزويده',
+                timestamp: new Date().toLocaleString('ar-YE')
+            };
+
+            try {
+                // إرسال البيانات إلى الرابط الخاص بك
+                await fetch('https://script.google.com/macros/s/AKfycbxUxB_-Hy2zPjViq7R0ZzXi7bW0xFq6gpSQF3-_hI9D52nT2l2ZDU6I6KryK1MVtUgN/exec', {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    body: JSON.stringify(data)
+                });
+
+                form.classList.add('animate__animated', 'animate__fadeOut');
+                setTimeout(() => {
+                    form.classList.add('hidden');
+                    successView.classList.remove('hidden');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }, 500);
+
+            } catch (err) {
+                console.error("Submission Error:", err);
+                form.style.display = 'none';
+                successView.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
